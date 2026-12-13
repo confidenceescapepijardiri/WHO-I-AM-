@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#586b3a">
+  <title>Who Am I? — Petualangan Mengenal Diri</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><span>WHO AM I?</span></div>
+      <div class="progress-wrap">
+        <span id="progressText">Persiapan petualangan</span>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="introScreen" class="screen intro-screen">
+        <div class="pixel-sun"></div>
+        <div class="intro-copy">
+          <p class="eyebrow">PETUALANGAN DIRI • EPISODE 01</p>
+          <h1>Temukan <em>dirimu</em><br>yang luar biasa.</h1>
+          <p class="lead">Jelajahi pulau-pulau kecil untuk mengenali hal yang kamu sukai, kekuatanmu, dan kemampuan yang ingin kamu kembangkan.</p>
+          <div class="intro-meta"><span>🧭 5 misi refleksi</span><span>🌱 Tidak ada jawaban salah</span></div>
+          <button id="startBtn" class="primary-btn">Mulai Petualangan <span>→</span></button>
+        </div>
+        <div class="pixel-island" aria-label="Ilustrasi pulau piksel">
+          <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="island-hill"></div><div class="island-ground"></div>
+          <div class="tree tree-one">♣</div><div class="tree tree-two">♣</div>
+          <div class="path"></div><div class="chest">▣</div>
+          <div class="player">☺</div>
+          <div class="island-label">PULAU DIRI</div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen hidden">
+        <div class="map-panel">
+          <div class="map-heading"><div><p class="eyebrow">PETA PERJALANAN</p><h2>Lembah Mengenal Diri</h2></div><div class="map-stamp">✦ <span id="missionCount">0/5</span></div></div>
+          <div class="map" id="map">
+            <div class="map-path"></div>
+            <button class="map-node active" data-node="0" aria-label="Misi 1">1<span>Kesukaan</span></button>
+            <button class="map-node" data-node="1" aria-label="Misi 2">2<span>Kekuatan</span></button>
+            <button class="map-node" data-node="2" aria-label="Misi 3">3<span>Kebanggaan</span></button>
+            <button class="map-node" data-node="3" aria-label="Misi 4">4<span>Keberanian</span></button>
+            <button class="map-node" data-node="4" aria-label="Misi 5">5<span>Harapan</span></button>
+            <div class="map-deco deco-star">✦</div><div class="map-deco deco-flower">✿</div><div class="map-deco deco-mountain">▲</div>
+          </div>
+          <div class="map-tip"><span>💡</span><p>Luangkan waktu untuk jujur pada diri sendiri. Jawabanmu adalah milikmu.</p></div>
+        </div>
+        <div class="question-panel">
+          <div class="mission-top"><span id="missionTag" class="mission-tag">MISI 01</span><span id="missionIcon" class="mission-icon">🌿</span></div>
+          <h2 id="questionTitle">Apa tiga hal yang kamu sukai dari dirimu?</h2>
+          <p id="questionHint" class="question-hint">Pikirkan hal-hal kecil maupun besar yang membuatmu menjadi dirimu.</p>
+          <label class="answer-label" for="answerInput">JAWABAN PETUALANG</label>
+          <textarea id="answerInput" rows="4" placeholder="Tuliskan jawabanmu di sini..." maxlength="700"></textarea>
+          <div class="input-foot"><span id="charCount">0/700 karakter</span><span>✧ Jawabanmu aman di sesi ini</span></div>
+          <div id="feedback" class="feedback hidden"></div>
+          <div class="question-actions"><button id="backBtn" class="secondary-btn">← Sebelumnya</button><button id="nextBtn" class="primary-btn">Simpan & Lanjut →</button></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen hidden">
+        <div class="result-illustration"><div class="result-sun">✦</div><div class="result-island">🌳</div><div class="result-player">☺</div></div>
+        <p class="eyebrow">PETUALANGAN SELESAI</p>
+        <h1>Kamu sudah selangkah<br>lebih dekat dengan <em>dirimu.</em></h1>
+        <p class="lead result-lead">Mengenal diri bukan tentang menjadi sempurna, melainkan berani melihat dirimu dengan jujur.</p>
+        <div class="score-card"><div><span class="score-label">SKOR REFLEKSI</span><div class="score-number"><span id="scoreNumber">0</span><small>/100</small></div></div><div class="score-message"><strong id="scoreTitle">Langkah awal yang baik!</strong><p id="scoreDescription"></p></div></div>
+        <div class="evaluation"><h2>📖 Jurnal Petualanganmu</h2><p class="evaluation-note">Skor menunjukkan kelengkapan refleksi, bukan nilai dirimu. Tidak ada jawaban benar atau salah.</p><div id="answerSummary"></div></div>
+        <div class="result-actions"><button id="downloadBtn" class="primary-btn">Unduh Jurnal (.txt) ↓</button><button id="restartBtn" class="secondary-btn">↻ Main Lagi</button></div>
+        <p class="privacy-note">Jawaban disimpan sementara di halaman ini saja. Jurnal tidak dikirim ke Google Form secara otomatis.</p>
+      </section>
+    </main>
+    <footer><span>WHO AM I? • GAME REFLEKSI DIRI</span><span>Dibuat untuk bertumbuh, bukan untuk dibandingkan ✿</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
